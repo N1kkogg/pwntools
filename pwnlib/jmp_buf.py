@@ -16,20 +16,23 @@ EMPTY_REG_FILLER = b"\x00"
 registers = {
     "amd64" : {
         0 : ("rbx", False),
-        8 : ("rbp", False),
+        8 : ("rbp", True),
         16 : ("r12", False),
         24 : ("r13", False),
         32 : ("r14", False),
         40 : ("r15", False),
         48 : ("rsp", True),
-        56 : ("rbp", True),
-        64 : ("rip", True)
+        56 : ("rip", True)
     }
 }
 
 class JmpBufFrameBuilder(dict):
     """
         uhhh
+
+        Mapped Area 0x7f56af8ccf80 = 0x7f56af8b3000 + 0x19f80
+
+
     """
 
     arch = None
